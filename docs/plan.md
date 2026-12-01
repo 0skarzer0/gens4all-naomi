@@ -45,6 +45,13 @@ Escrito el 2026-11-26 tras leer el código de la 4.3 de TapamN (`gens4all/`). Re
   de la pila alineadas a 4. Flycast no da error, solo no dibuja; el SH4 real da excepción. `loader.c` pasa lo
   desalineado por un búfer alineado (`NAOMI_HOST`).
 - **START en la lista** llamaba a `exit(0)`: en la NAOMI reinicia la placa. Quitado (`NAOMI_HOST`).
+- **Sprites que desaparecen bajo un plano en placa** (Sonic bajo el lago de Green Hill; al saltar, por encima, sí se
+  veía; en Flycast todo bien): con muchas filas de raster las bins de un tile del PVR se llenan, y la KallistiOS 2.2 no
+  deja reserva salvo que se pida (`opb_overflow_count`, 0 por defecto: `OPB_END == OPB_INIT`), así que el PVR tira lo
+  último que llega, los sprites. `video/draw.c` pide 2 juegos de bins de reserva (`NAOMI_HOST`). Flycast no emula ese
+  límite: esto solo se ve en placa. (2026-12-01, pendiente de confirmar en placa.)
+- **Volver a la lista**: Gens4All abre su menú con el stick analógico hacia arriba, que los muebles no tienen.
+  En la NAOMI, START pulsado 2 segundos en partida vuelve a la lista (`input.c`, `NAOMI_HOST`).
 - GCC 15: C17 y algunos avisos como avisos (`Makefile.dc`); `-fno-strict-aliasing`, que la KallistiOS quitó.
 - `bmf.c` necesita las cabeceras de libpng (kos-ports).
 - El binario original de TapamN no arranca en la NAOMI (se reinicia): hay que recompilar.
