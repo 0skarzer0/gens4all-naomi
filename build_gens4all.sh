@@ -68,7 +68,7 @@ source "$KOS/environ.sh" >/dev/null 2>&1
 [ -d "$WORK/kos-ports/.git" ] || git clone -q "$PORTS_URL" "$WORK/kos-ports"
 git -C "$WORK/kos-ports" checkout -q "$PORTS_REV"
 PORTS_TAG=$KOS_PORTS/.gens4all-m4-single   # ports built for another ABI are rebuilt
-[ -f "$PORTS_TAG" ] || rm -f "$KOS_PORTS/lib/libz.a" "$KOS_PORTS/lib/libpng.a"
+[ -f "$PORTS_TAG" ] || rm -f "$KOS_PORTS"/lib/lib{z,png}.a "$KOS_PORTS"/lib/.kos-ports/{zlib,libpng} "$KOS_PORTS"/.gens4all-*
 if [ ! -f "$KOS_PORTS/lib/libz.a" ]; then
     # zlib.net keeps only the latest zlib: 1.3.2 from its GitHub releases (kos-ports checks size and SHA-256)
     Z=$WORK/kos-ports/zlib/dist/zlib-1.3.2.tar.gz
