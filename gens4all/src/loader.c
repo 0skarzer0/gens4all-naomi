@@ -12,6 +12,27 @@
 #include "util/save.h"
 #include "../pvrvdp/pvr_rend.h"
 
+#ifdef NAOMI_HOST
+/* gens4all-naomi: the pvr_prim() of KallistiOS 2.2 copies with sq_fast_cpy(), 8 bytes at a time (fmov.d), and the
+   data must be 8-byte aligned: the SH4 faults otherwise. The 2021 one copied 4 bytes at a time, and this file hands it
+   contexts and vertices kept on the stack, aligned to 4 only (the list cursor and scroll bar went missing).
+   Misaligned data goes through an aligned buffer. */
+static int pvr_prim_any_align(const void *data, size_t size) {
+	static uint64 buf[128] __attribute__((aligned(32)));	/* 1 KiB, a whole number of 32-byte blocks */
+	if (((uintptr_t)data & 7) == 0)
+		return pvr_prim(data, size);
+	while (size) {
+		size_t n = size > sizeof(buf) ? sizeof(buf) : size;
+		memcpy(buf, data, n);
+		pvr_prim(buf, n);
+		data = (const char *)data + n;
+		size -= n;
+	}
+	return 0;
+}
+#define pvr_prim pvr_prim_any_align
+#endif
+
 #define LOADER_MODE game_list
 
 extern void watchdog_pet();

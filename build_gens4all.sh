@@ -47,8 +47,8 @@ mkdir -p "$WORK"
 # 1. KallistiOS + NAOMI_HOST, own tree; zlib from kos-ports
 KOS=$WORK/kos
 # KallistiOS's own ABI (-m4-single). TapamN's assembly takes float arguments in the -m4-single-only order: it puts
-# them back in order on entry (src/pvrvdp/float_args.S.h). Do not build with -m4-single-only: the stack is then
-# aligned to 4 bytes only and pvr_prim() needs 8 (no list cursor, games crash). A tree built that way is rebuilt.
+# them back in order on entry (src/pvrvdp/float_args.S.h). An -m4-single-only build (2026-11-26) had backgrounds
+# but its games went black on the board, so a tree built that way is rebuilt.
 if [ ! -f "$KOS/lib/dreamcast/libkallisti.a" ] || ! git -C "$KOS" apply -R --check "$PATCH" 2>/dev/null ||
    ! grep -q '^export KOS_SH4_PRECISION="-m4-single"$' "$KOS/environ.sh"; then
     say "KallistiOS $KOS_REV + NAOMI_HOST"

@@ -4,8 +4,8 @@
  * (the KallistiOS of 2021). KallistiOS 2.2 builds with -m4-single, where GCC (little endian) passes each pair the other
  * way round: the 1st float in fr5, the 2nd in fr4, the 3rd in fr7, the 4th in fr6... Swapping each pair back on entry
  * gives the routine what it expects; with -m4-single-only nothing is done. fr0 is free on entry (not an argument).
- * The rest of the program keeps KallistiOS's ABI (an -m4-single-only build aligns the stack to 4 bytes only, and
- * pvr_prim() / sq_fast_cpy() need 8: the list cursor went missing and the games crashed).
+ * The rest of the program keeps KallistiOS's own ABI, the one the games already ran with on the board (an
+ * -m4-single-only build showed the backgrounds but the games went black on the board).
  */
 #if defined(__SH4_SINGLE__) && !defined(__SH4_SINGLE_ONLY__)
 #define FLOAT_ARGS_IN_ORDER \
