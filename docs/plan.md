@@ -36,8 +36,15 @@ Escrito el 2026-11-26 tras leer el código de la 4.3 de TapamN (`gens4all/`). Re
 
 - **Sin planos de fondo, solo sprites** (en placa y en Flycast): la KallistiOS 2.2 compila por defecto con
   `-m4-single`, donde GCC pasa los `float` cruzados (`fr5`, `fr4`…), y el ensamblador de TapamN
-  (`src/pvrvdp/drawrow.S`…) los lee en orden (`fr4` = x, `fr5` = y), como en `-m4-single-only`, la de 2021. Todo se
-  compila con `KOS_SH4_PRECISION=-m4-single-only` (KallistiOS, kos-ports, SDL[DH], Gens4All): `build_gens4all.sh`.
+  (`src/pvrvdp/drawrow.S`…) los lee en orden (`fr4` = x, `fr5` = y), como en `-m4-single-only`, la de 2021. Arreglo:
+  `src/pvrvdp/float_args.S.h`, que al entrar en `DrawRowAsm`, `DrawRowNoClipAsm` y `DrawTile32PVR_Asm` intercambia
+  cada pareja (`fr4`↔`fr5`…). Compilar todo en `-m4-single-only` también los arreglaba (2026-11-26), pero en placa
+  los juegos se quedaban en negro: se volvió al ABI de KallistiOS (2026-12-01).
+- **Lista sin cursor ni barra de desplazamiento** (según dónde cayeran las variables): la `pvr_prim()` de KallistiOS
+  2.2 copia con `fmov.d` y exige 8 bytes de alineación; la de 2021 copiaba de 4 en 4 y `loader.c` le pasa estructuras
+  de la pila alineadas a 4. Flycast no da error, solo no dibuja; el SH4 real da excepción. `loader.c` pasa lo
+  desalineado por un búfer alineado (`NAOMI_HOST`).
+- **START en la lista** llamaba a `exit(0)`: en la NAOMI reinicia la placa. Quitado (`NAOMI_HOST`).
 - GCC 15: C17 y algunos avisos como avisos (`Makefile.dc`); `-fno-strict-aliasing`, que la KallistiOS quitó.
 - `bmf.c` necesita las cabeceras de libpng (kos-ports).
 - El binario original de TapamN no arranca en la NAOMI (se reinicia): hay que recompilar.
