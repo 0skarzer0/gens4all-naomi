@@ -484,12 +484,13 @@ void Update_Controllers(void) {
 			BringUpGameMenu();
 		}
 #ifdef NAOMI_HOST
-		/* gens4all-naomi: the cabinets have no analog stick to bring up the game menu, so START held for two seconds
-		   goes back to the game list (as "Exit Game" in that menu: SRAM is saved by the loader). */
+		/* gens4all-naomi: the cabinets have no analog stick to bring up the game menu, so START held goes back to the
+		   game list (as "Exit Game" in that menu: SRAM is saved by the loader). One second here; on the Crazy Taxi
+		   cabinet (dc2naomi's "nes" map) START only arrives after it has been held ~1 s on its own: ~2 s in all. */
 		{
 			static int start_frames;
 			if (UICont->h.s) {
-				if (++start_frames >= 120) {
+				if (++start_frames >= 60) {
 					extern int Reset_Input_Lockout;
 					start_frames = 0;
 					Gens_Running = 0;
