@@ -1,3 +1,4 @@
+#include "float_args.S.h"	// gens4all-naomi
 #include "vdp_data.h"
 
 #define PUSH(a)	mov.l	a, @-r15
@@ -22,6 +23,7 @@
 //void DrawTile32PVR_Asm(int tile, void *sq, int color, float topx, float bottomx, float y, float lowz, float hiz, float w, float h)
 .globl _DrawTile32PVR_Asm
 _DrawTile32PVR_Asm:
+		FLOAT_ARGS_IN_ORDER	// gens4all-naomi
 		//Set context
 		swap.b	tile, r0
 		mov.l	.Lpvrtilescxt, r1

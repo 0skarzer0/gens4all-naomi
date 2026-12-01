@@ -46,11 +46,11 @@ mkdir -p "$WORK"
 
 # 1. KallistiOS + NAOMI_HOST, own tree; zlib from kos-ports
 KOS=$WORK/kos
-# TapamN's SH-4 assembly (src/pvrvdp/*.S) takes its float arguments in fr4, fr5... in order: the m4-single-only
-# ABI of the KallistiOS of 2021. KallistiOS 2.2 defaults to m4-single, where GCC passes them swapped (fr5, fr4...)
-# and the tile rows land off screen (sprites only, no background planes). So the whole build is m4-single-only.
+# KallistiOS's own ABI (-m4-single). TapamN's assembly takes float arguments in the -m4-single-only order: it puts
+# them back in order on entry (src/pvrvdp/float_args.S.h). Do not build with -m4-single-only: the stack is then
+# aligned to 4 bytes only and pvr_prim() needs 8 (no list cursor, games crash). A tree built that way is rebuilt.
 if [ ! -f "$KOS/lib/dreamcast/libkallisti.a" ] || ! git -C "$KOS" apply -R --check "$PATCH" 2>/dev/null ||
-   ! grep -q '^export KOS_SH4_PRECISION="-m4-single-only"' "$KOS/environ.sh"; then
+   ! grep -q '^export KOS_SH4_PRECISION="-m4-single"$' "$KOS/environ.sh"; then
     say "KallistiOS $KOS_REV + NAOMI_HOST"
     [ -d "$KOS/.git" ] || git clone -q "$KOS_URL" "$KOS"
     git -C "$KOS" checkout -q -f "$KOS_REV"
@@ -59,8 +59,7 @@ if [ ! -f "$KOS/lib/dreamcast/libkallisti.a" ] || ! git -C "$KOS" apply -R --che
         "$KOS/doc/environ.sh.sample" > "$KOS/environ.sh"
     sed -i 's#^export KOS_CFLAGS="${KOS_CFLAGS} -O2"#export KOS_CFLAGS="${KOS_CFLAGS} -DNAOMI_HOST"\n&#' "$KOS/environ.sh"
     grep -q NAOMI_HOST "$KOS/environ.sh"
-    sed -i 's#^export KOS_SH4_PRECISION=.*#export KOS_SH4_PRECISION="-m4-single-only"#' "$KOS/environ.sh"
-    grep -q '^export KOS_SH4_PRECISION="-m4-single-only"' "$KOS/environ.sh"
+    grep -q '^export KOS_SH4_PRECISION="-m4-single"$' "$KOS/environ.sh"
     (cd "$KOS" && git clean -qfdX kernel lib addons utils >/dev/null 2>&1 || true)
     rm -f "$KOS/lib/dreamcast/libkallisti.a"
     (source "$KOS/environ.sh" && cd "$KOS" && make -j"$JOBS")
@@ -68,7 +67,7 @@ fi
 source "$KOS/environ.sh" >/dev/null 2>&1
 [ -d "$WORK/kos-ports/.git" ] || git clone -q "$PORTS_URL" "$WORK/kos-ports"
 git -C "$WORK/kos-ports" checkout -q "$PORTS_REV"
-PORTS_TAG=$KOS_PORTS/.gens4all-m4-single-only   # ports built for another ABI are rebuilt
+PORTS_TAG=$KOS_PORTS/.gens4all-m4-single   # ports built for another ABI are rebuilt
 [ -f "$PORTS_TAG" ] || rm -f "$KOS_PORTS/lib/libz.a" "$KOS_PORTS/lib/libpng.a"
 if [ ! -f "$KOS_PORTS/lib/libz.a" ]; then
     # zlib.net keeps only the latest zlib: 1.3.2 from its GitHub releases (kos-ports checks size and SHA-256)

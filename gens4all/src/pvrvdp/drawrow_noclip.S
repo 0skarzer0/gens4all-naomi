@@ -1,3 +1,4 @@
+#include "float_args.S.h"	// gens4all-naomi
 #include "vdp_data.h"
 
 #define PUSH(a)	mov.l	a, @-r15
@@ -48,6 +49,7 @@
 //void DrawRowNoClipAsm(VDPDrawMode *mode, short *tmrow, int firstcol, int cols, float topx, float topy, float lowx, float lowy)
 .globl _DrawRowNoClipAsm
 _DrawRowNoClipAsm:
+		FLOAT_ARGS_IN_ORDER	// gens4all-naomi
 		PUSH(r8)
 		PUSH(r9)
 		PUSH(r10)
