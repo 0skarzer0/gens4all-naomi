@@ -172,6 +172,12 @@ int Init_Video_SubSystem(int w, int h, int flags)
 		0,
 		0, //sort
 	};
+#ifdef NAOMI_HOST
+	/* gens4all-naomi: KallistiOS 2.2 leaves no room for tiles whose bins fill up (OPB_END == OPB_INIT) unless asked
+	   to, and the PVR then drops what comes last: the sprites, under planes drawn with many raster rows (Sonic under
+	   Green Hill's lake, on the board; Flycast does not emulate it). Two more sets of bins, as spare. */
+	pvr_params.opb_overflow_count = 2;
+#endif
 	if (pvr_init(&pvr_params)) {
 		printf("Init error\n");
 		fflush(stdout);
