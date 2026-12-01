@@ -483,6 +483,23 @@ void Update_Controllers(void) {
 			*GensControllerMap[0][GENC_START] = 1;
 			BringUpGameMenu();
 		}
+#ifdef NAOMI_HOST
+		/* gens4all-naomi: the cabinets have no analog stick to bring up the game menu, so START held for two seconds
+		   goes back to the game list (as "Exit Game" in that menu: SRAM is saved by the loader). */
+		{
+			static int start_frames;
+			if (UICont->h.s) {
+				if (++start_frames >= 120) {
+					extern int Reset_Input_Lockout;
+					start_frames = 0;
+					Gens_Running = 0;
+					Reset_Input_Lockout = 1;
+				}
+			} else {
+				start_frames = 0;
+			}
+		}
+#endif
 	}
 	
 	if (!DEBUGCOMMANDS)
