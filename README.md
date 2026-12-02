@@ -5,10 +5,24 @@
 [dc2naomi](https://github.com/0skarzer0/dc2naomi): el emulador se compila contra una KallistiOS parcheada para NAOMI
 (`NAOMI_HOST`) y dc2naomi lo empaqueta, con las ROMs y la lista de juegos, como imagen de NAOMI.
 
-**Estado:** compila para NAOMI (`build_gens4all.sh`) y funciona en la placa (NAOMI 2, mueble del Crazy Taxi): lista de
-juegos, sonido, mandos, fondos, cursor de la lista y sprites (Sonic) probados; START mantenido 2 s vuelve a la lista.
-En ese mueble (`PROFILE=gens4all_ct`) el acelerador es B, el freno A y los dos pedales a la vez C (2026-12-02, sin probar en placa). Ver
-[docs/plan.md](docs/plan.md).
+**Estado: versión 1.0 (2026-12-02).** Compila para NAOMI (`build_gens4all.sh`) y funciona en la placa (NAOMI 2,
+mueble del Crazy Taxi), probado allí: lista de juegos en dos listas enlazadas, sonido, mandos, fondos, sprites y
+cursor de la lista. Ver [docs/plan.md](docs/plan.md).
+
+Mandos en el mueble del Crazy Taxi (`PROFILE=gens4all_ct`, mapa `nes` de dc2naomi):
+
+| Mueble | Mega Drive |
+|---|---|
+| Volante | izquierda / derecha |
+| Palanca | arriba / abajo |
+| Acelerador | B |
+| Freno | A |
+| Acelerador + freno a la vez | C |
+| START | START (pausa); mantenido ~2 s, vuelve a la lista de juegos |
+
+**Limitación conocida (del emulador, no del port):** los juegos que cambian los gráficos a mitad de pantalla para la
+carretera (OutRun, Super Hang-On, Super Monaco GP...) salen con el marcador repetido y la carretera cortada; igual en
+Flycast y en una Dreamcast. Arreglarlo sería rehacer parte del dibujo de Gens4All.
 
 ## Qué hay aquí
 
