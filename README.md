@@ -6,8 +6,9 @@
 (`NAOMI_HOST`) y dc2naomi lo empaqueta, con las ROMs y la lista de juegos, como imagen de NAOMI.
 
 **Estado:** compila para NAOMI (`build_gens4all.sh`) y funciona en la placa (NAOMI 2, mueble del Crazy Taxi): lista de
-juegos, sonido y mandos probados; los fondos, el cursor de la lista y START en la lista, arreglados después y aún
-sin reprobar en placa. Ver [docs/plan.md](docs/plan.md).
+juegos, sonido, mandos, fondos, cursor de la lista y sprites (Sonic) probados; START mantenido 2 s vuelve a la lista.
+En ese mueble (`PROFILE=gens4all_ct`) los dos pedales a la vez dan la A (sin probar aún en placa). Ver
+[docs/plan.md](docs/plan.md).
 
 ## Qué hay aquí
 
