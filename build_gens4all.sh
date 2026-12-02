@@ -95,7 +95,10 @@ mkdir -p "$KOS_BASE/addons/include/SDL"; cp "$WORK"/sdldh/include/*.h "$KOS_BASE
 say "Gens4All"
 SRC=$WORK/gens4all; rm -rf "$SRC"; cp -r "$HERE/gens4all" "$SRC"
 find "$SRC" \( -name "*.o" -o -name "*.elf" -o -name gens4all.bin -o -name romdisk.img \) -delete   # never reuse old objects
-make -C "$SRC" -f Makefile.dc -j"$JOBS" > "$WORK/gens4all.log" 2>&1 || { tail -30 "$WORK/gens4all.log"; exit 1; }
+G4A_DEFS=""
+case $PROFILE in *_ct*) G4A_DEFS="-DG4A_PEDALS" ;; esac   # Crazy Taxi cabinet: both pedals = A (src/input.c)
+(export KOS_CFLAGS="$KOS_CFLAGS $G4A_DEFS"
+ make -C "$SRC" -f Makefile.dc -j"$JOBS" > "$WORK/gens4all.log" 2>&1) || { tail -30 "$WORK/gens4all.log"; exit 1; }
 [ -f "$SRC/gens4all.bin" ]
 
 # 4. disc and dc2naomi

@@ -469,7 +469,24 @@ void Update_Controllers(void) {
 			
 			//Go through pressed DC buttons to set Gen buttons to pressed
 			//With our book keeping, pressed is 1, unpressed is 0
+#ifdef G4A_PEDALS
+			/* gens4all-naomi, Crazy Taxi cabinet (dc2naomi's "nes" map: gas = DC A, brake = DC B): both pedals
+			   together = Mega Drive A, instead of the two buttons they give alone. Once both are down, A is held
+			   until both are up again (lifting one first does not send the other's button). */
+			static int pedals_a[2];
+			EmuInputButtons held = Cont[j].h;
+			if (held.a && held.b)
+				pedals_a[j] = 1;
+			else if (!held.a && !held.b)
+				pedals_a[j] = 0;
+			if (pedals_a[j]) {
+				held.a = held.b = 0;
+				*GensControllerMap[j][GENC_A] = 0;
+			}
+			int *b = &held.a;
+#else
 			int *b = &Cont[j].h.a;
+#endif
 			const EmuInputButtons *map_eib = ContMap[j];
 			const int *map = &map_eib->a;
 			for(i = 0; i < DC_BUTTON_COUNT; i++) {
