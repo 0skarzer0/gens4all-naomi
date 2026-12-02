@@ -7,7 +7,7 @@
 
 **Estado:** compila para NAOMI (`build_gens4all.sh`) y funciona en la placa (NAOMI 2, mueble del Crazy Taxi): lista de
 juegos, sonido, mandos, fondos, cursor de la lista y sprites (Sonic) probados; START mantenido 2 s vuelve a la lista.
-En ese mueble (`PROFILE=gens4all_ct`) los dos pedales a la vez dan la A (sin probar aún en placa). Ver
+En ese mueble (`PROFILE=gens4all_ct`) el acelerador es B, el freno A y los dos pedales a la vez C (2026-12-02, sin probar en placa). Ver
 [docs/plan.md](docs/plan.md).
 
 ## Qué hay aquí
